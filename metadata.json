@@ -1,0 +1,8 @@
+{
+  "name": "RigMitra — Indian PC Builder & Price Intelligence",
+  "description": "Street-smart Indian PC building companion with Kabir AI, 18 use-case presets, 20+ source price verification, Build vs. Pre-built analyzer, daily hardware price radar, and Nehru Place / Lamington Road shopkeeper checklists.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

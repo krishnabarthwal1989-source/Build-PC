@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    font-family: var(--font-sans);
+    background-color: transparent;
+    color: #f8fafc;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  option {
+    background-color: #0f111a;
+    color: #f8fafc;
+  }
+}
+
+/* Cosmic Frosted Glass Surfaces — semi-transparent so vivid nebula glows through */
+.cosmic-glass {
+  background: rgba(15, 17, 26, 0.55);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.cosmic-glass-subtle {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Hardware-Accelerated Cosmic Nebula Aurora Animations */
+@keyframes auroraDriftLeft {
+  0% {
+    transform: translate3d(-8%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18%, 12%, 0) scale(1.16);
+  }
+  100% {
+    transform: translate3d(4%, 22%, 0) scale(1.06);
+  }
+}
+
+@keyframes auroraDriftCenter {
+  0% {
+    transform: translate3d(4%, 8%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-16%, -10%, 0) scale(1.18);
+  }
+  100% {
+    transform: translate3d(12%, -6%, 0) scale(1);
+  }
+}
+
+@keyframes auroraDriftRight {
+  0% {
+    transform: translate3d(8%, -6%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-16%, 16%, 0) scale(1.18);
+  }
+  100% {
+    transform: translate3d(-4%, 6%, 0) scale(1.08);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+.animate-aurora-left {
+  animation: auroraDriftLeft 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-aurora-center {
+  animation: auroraDriftCenter 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-aurora-right {
+  animation: auroraDriftRight 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-star-twinkle {
+  animation-name: twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-left,
+  .animate-aurora-center,
+  .animate-aurora-right,
+  .animate-star-twinkle {
+    animation: none !important;
+  }
+}
+
+/* Dark Cosmic Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Range Slider Styling (Glowing Indigo/Violet) */
+input[type='range'] {
+  accent-color: #818cf8;
+}
+
+/* Print-Ready Shopkeeper PDF Sheet */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-sheet {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+    break-inside: avoid;
+  }
+}
